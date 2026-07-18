@@ -2,6 +2,16 @@
 
 一个零依赖的交互式前端页面，用三条累计税前收入曲线比较不同职业选择：继续留在原公司、主动跳槽，以及被裁并获得 N+1 后再入职。
 
+## 快速打开
+
+| 用途 | 链接 |
+| --- | --- |
+| 在线试用（推荐） | [https://mangoceral.github.io/career-income-curve-lab/](https://mangoceral.github.io/career-income-curve-lab/) |
+| GitHub 仓库 | [https://github.com/MangoCERAL/career-income-curve-lab](https://github.com/MangoCERAL/career-income-curve-lab) |
+| 直接打开页面文件 | [https://github.com/MangoCERAL/career-income-curve-lab/blob/main/index.html](https://github.com/MangoCERAL/career-income-curve-lab/blob/main/index.html) |
+
+> 不想克隆代码时，点「在线试用」即可在浏览器里直接玩。
+
 ## 功能
 
 - 配置原公司工作年限，支持按 0.5 年调整

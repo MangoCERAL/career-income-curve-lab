@@ -1,7 +1,17 @@
 {
   "name": "career-income-curve-lab",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
+  "description": "Compare stay / switch / layoff+N+1 career income curves in the browser.",
+  "homepage": "https://mangoceral.github.io/career-income-curve-lab/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MangoCERAL/career-income-curve-lab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MangoCERAL/career-income-curve-lab/issues"
+  },
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
