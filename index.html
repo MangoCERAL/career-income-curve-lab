@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#241c4e">
+    <meta name="description" content="比较留任、主动跳槽和被裁后再入职三条路径的累计收入曲线。">
+    <title>职业收入曲线实验室</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CAREER INCOME CURVE · 从今天起算</p>
+          <h1>三条路，时间会把<br>收入差距带到哪里？</h1>
+          <p class="hero-intro">把年限、薪资和空窗期放进同一本账里。曲线比较未来税前累计收入，不重复计算你已经拿到的工资。</p>
+        </div>
+        <div class="severance-ticket" aria-label="当前 N+1 补偿">
+          <span class="ticket-code">N+1 / TODAY</span>
+          <strong id="severanceValue">¥8w</strong>
+          <span id="severanceFormula">（3 + 1）× ¥20,000</span>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="职业收入测算工作台">
+        <aside class="parameter-panel" aria-labelledby="parameterTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="section-code">INPUT / 你的参数</p>
+              <h2 id="parameterTitle">调整这五个数字</h2>
+            </div>
+            <button class="reset-button" id="resetButton" type="button">恢复示例</button>
+          </div>
+
+          <div class="field-list">
+            <div class="field" data-field="tenureYears">
+              <label for="tenureYears">原公司工作年限 <small>直接计 N</small></label>
+              <div class="input-frame">
+                <button type="button" class="step-button" data-step-target="tenureYears" data-step="-0.5" aria-label="工作年限减少 0.5 年">−</button>
+                <input id="tenureYears" data-param="tenureYears" type="number" min="0" max="40" step="0.5" value="3.0" inputmode="decimal">
+                <span class="unit">年</span>
+                <button type="button" class="step-button" data-step-target="tenureYears" data-step="0.5" aria-label="工作年限增加 0.5 年">＋</button>
+              </div>
+              <p class="field-error" id="tenureYearsError" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="oldMonthlySalary">
+              <label for="oldMonthlySalary">原公司月薪 <small>补偿基数</small></label>
+              <div class="input-frame salary-input">
+                <span class="prefix">¥</span>
+                <input id="oldMonthlySalary" data-param="oldMonthlySalary" type="text" value="20,000" inputmode="numeric" autocomplete="off">
+                <span class="unit">元 / 月</span>
+              </div>
+              <p class="field-error" id="oldMonthlySalaryError" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="newMonthlySalary">
+              <label for="newMonthlySalary">新公司月薪 <small>入职后收入</small></label>
+              <div class="input-frame salary-input">
+                <span class="prefix">¥</span>
+                <input id="newMonthlySalary" data-param="newMonthlySalary" type="text" value="23,000" inputmode="numeric" autocomplete="off">
+                <span class="unit">元 / 月</span>
+              </div>
+              <p class="field-error" id="newMonthlySalaryError" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="gapMonths">
+              <label for="gapMonths">被裁后空窗期 <small>工资为 0</small></label>
+              <div class="input-frame">
+                <button type="button" class="step-button" data-step-target="gapMonths" data-step="-1" aria-label="空窗期减少 1 个月">−</button>
+                <input id="gapMonths" data-param="gapMonths" type="number" min="0" max="60" step="1" value="3" inputmode="numeric">
+                <span class="unit">个月</span>
+                <button type="button" class="step-button" data-step-target="gapMonths" data-step="1" aria-label="空窗期增加 1 个月">＋</button>
+              </div>
+              <p class="field-error" id="gapMonthsError" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="horizonMonths">
+              <label for="horizonMonths">观察周期 <small>图表横轴</small></label>
+              <div class="input-frame">
+                <button type="button" class="step-button" data-step-target="horizonMonths" data-step="-6" aria-label="观察周期减少 6 个月">−</button>
+                <input id="horizonMonths" data-param="horizonMonths" type="number" min="6" max="120" step="1" value="36" inputmode="numeric">
+                <span class="unit">个月</span>
+                <button type="button" class="step-button" data-step-target="horizonMonths" data-step="6" aria-label="观察周期增加 6 个月">＋</button>
+              </div>
+              <p class="field-error" id="horizonMonthsError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="formula-ledger" aria-label="计算摘要">
+            <div><span>N+1 月数</span><strong id="nMonthsValue">4.0 个月</strong></div>
+            <div><span>每月薪资变化</span><strong id="salaryDeltaValue">+¥3,000</strong></div>
+            <div><span>空窗期工资</span><strong>¥0</strong></div>
+          </div>
+        </aside>
+
+        <article class="chart-panel" aria-labelledby="chartTitle">
+          <div class="chart-toolbar">
+            <div>
+              <p class="section-code">OUTPUT / 累计税前收入</p>
+              <h2 id="chartTitle">三条职业路径</h2>
+            </div>
+            <div class="month-readout" id="monthReadout" aria-live="polite">
+              <span>当前游标</span>
+              <strong id="selectedMonthValue">第 36 个月</strong>
+            </div>
+          </div>
+
+          <div class="legend" aria-label="曲线图例">
+            <button class="legend-item stay" type="button" data-visibility="stay" aria-pressed="true" aria-label="隐藏继续留在原公司曲线"><i class="line-swatch" aria-hidden="true"></i><span>继续留在原公司</span><i class="visibility-icon" aria-hidden="true"></i></button>
+            <button class="legend-item jump" type="button" data-visibility="jump" aria-pressed="true" aria-label="隐藏主动跳槽曲线"><i class="line-swatch" aria-hidden="true"></i><span>主动跳槽</span><i class="visibility-icon" aria-hidden="true"></i></button>
+            <button class="legend-item layoff" type="button" data-visibility="layoff" aria-pressed="true" aria-label="隐藏被裁后再入职曲线"><i class="line-swatch" aria-hidden="true"></i><span>被裁后再入职</span><i class="visibility-icon" aria-hidden="true"></i></button>
+          </div>
+
+          <figure class="chart-figure">
+            <svg id="incomeChart" viewBox="0 0 960 520" role="group" tabindex="0" aria-labelledby="chartTitle chartCaption"></svg>
+            <div class="all-hidden-state" id="allHiddenState" hidden role="status">
+              <strong>已隐藏全部路径</strong>
+              <span>金额仍在计算，重新显示曲线即可继续看图。</span>
+              <button type="button" id="showAllCurves">全部显示</button>
+            </div>
+            <figcaption id="chartCaption">使用鼠标移动图表游标；使用键盘左右方向键可按月查看三条路径收入。</figcaption>
+          </figure>
+
+          <div class="cursor-values" id="cursorValues" aria-label="游标所在月份的累计收入"></div>
+
+          <section class="intersection-section" aria-labelledby="intersectionTitle">
+            <div class="subheading">
+              <h3 id="intersectionTitle">交点判断</h3>
+              <span>只显示当前观察期内的有效交点</span>
+            </div>
+            <div class="intersection-list" id="intersectionList"></div>
+          </section>
+        </article>
+      </section>
+
+      <section class="outcome-section" aria-labelledby="outcomeTitle">
+        <div class="outcome-heading">
+          <div><p class="section-code">AT THE HORIZON / 期末账面</p><h2 id="outcomeTitle">第 <span id="outcomeMonth">36</span> 个月，哪条路累计更多？</h2></div>
+          <p>曲线高低只反映输入的工资与补偿，不代表风险、成长或工作体验。</p>
+        </div>
+        <div class="outcome-grid" id="outcomeGrid" aria-live="polite"></div>
+      </section>
+
+      <footer class="page-footer">
+        <p>计算口径：N 直接等于输入年限；N+1 =（年限 + 1）× 原月薪。</p>
+        <p>税前估算，不含个税、社保、公积金、奖金、股票及法定补偿上限，不构成法律或财务建议。</p>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
